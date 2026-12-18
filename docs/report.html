@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Aetheria Suit Benchmark · 西装结构辨识中的取景与分类层训练</title>
+<meta name="author" content="雲裳 Aetheria"><style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box} :root{--ink:#142732;--green:#175449;--quiet:#4a5b62;--rule:#adbbb9;--tint:#eaf1ed}
+body{margin:0;background:#e6e9ea;color:var(--ink);font:15.4px/1.75 "Times New Roman","SimSun",serif;font-variant-numeric:tabular-nums}
+article{width:210mm;height:296.9mm;margin:25px auto;background:white;padding:23mm 23mm 20mm;position:relative;break-after:page}
+article:first-child{padding-top:20mm}article:last-of-type{break-after:auto}
+@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}article{margin:0}}
+header,footer{position:absolute;display:flex;justify-content:space-between;align-items:center;left:23mm;right:23mm;color:var(--quiet);font:11.8px/1.4 "Times New Roman","SimSun",serif;letter-spacing:.75px}
+header{top:11mm;border-bottom:1px solid var(--rule);padding-bottom:7px}footer{bottom:10mm;border-top:1px solid var(--rule);padding-top:7px}
+header span:first-child{letter-spacing:3px;font-size:13px}header span+span{font-size:10.5px}footer span+span{font-size:13px}
+h1,h2,h3,p,figure,table{margin:0}
+h1{font-size:33px;letter-spacing:.1px;line-height:1.13}
+.title{text-align:center}.title h2{font-size:20.8px;letter-spacing:1.3px;margin:9px 0 17px;font-weight:500}
+.author{font-size:17.5px}.date{font-size:14px;color:var(--quiet);margin-top:3px}.plate{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;text-align:center;align-items:end}
+.plate small{font-size:13px;display:block;line-height:1.7;margin-top:6px}
+.picture{background:#f3f1eb}.whole{display:block;width:100%}.crop{height:106px;position:relative;overflow:hidden;margin:auto}.crop img{position:absolute;height:auto}
+figure{margin:22px 0 18px}figcaption,.cap,.fn{color:#37484e;font-size:13.3px;line-height:1.7;text-align:justify}
+figcaption{margin-top:9px}figcaption b,.cap b,.fn b{color:var(--ink)}.cap{margin:16px 0 6px}
+p{text-align:justify;margin:9px 0}.abstract{margin:20px auto 17px;width:94%}.abstract h3{text-align:center;font-size:17.7px;margin:0 0 4px}.abstract p{margin:0;font-size:14.8px;line-height:1.72}
+h2{font-size:22px;line-height:1.4;margin-bottom:16px;letter-spacing:.6px}
+h3{font-size:17px;line-height:1.5;margin-top:19px;margin-bottom:5px}h2 em,h3 em{color:var(--green);font-weight:normal;font-style:normal;margin-right:12px;letter-spacing:.5px}
+.kw{font-size:13.5px;border-top:1px solid var(--rule);padding-top:9px;color:var(--quiet)}
+hr{border:none;border-top:1px solid var(--rule);margin:18px 0}table{width:100%;border-collapse:collapse;font-size:14.1px;line-height:1.55;border-block:1.2px solid var(--ink)}
+td,th{padding:5.6px 7px;text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}thead tr:last-child{border-bottom:1px solid var(--rule)}
+th{font-weight:500;color:var(--quiet);font-size:13.4px}
+tr.line{border-top:1px solid var(--rule)}tr.highlight{color:var(--green);background:var(--tint);font-weight:bold}
+.fn{margin:6px 0 12px}.eq{margin:12px 0;text-align:center;font-size:17px;font-style:italic;letter-spacing:.2px}
+a{color:inherit;text-decoration:none}.mono{font:12.4px/1.65 "Consolas","Courier New",monospace}
+.refs{font-size:13px;line-height:1.48;padding-left:24px;margin:7px 0}.refs li{padding-left:1px;margin:4px 0}
+.refs a{border-bottom:1px solid #a9b8b3}.lab{color:var(--green);font-weight:bold}
+.fignum{display:inline-block;width:68px;font-size:14px}
+.compact p{font-size:15px}.compact h3{margin-top:15px}
+article:nth-of-type(3) td,article:nth-of-type(3) th{padding-block:4.25px}
+article:nth-of-type(3) h3{margin-top:14px}
+article:nth-of-type(5) p{line-height:1.67}article:nth-of-type(5) .refs{line-height:1.43}
+article:nth-of-type(2) p{line-height:1.71}
+.tipline{margin-top:13px}
+</style></head><body>
+<article><section><div class="title">
+<h1>Aetheria Suit Benchmark</h1>
+<h2>西装结构辨识中的取景与分类层训练</h2>
+<div class="author">雲裳 Aetheria</div>
+<div class="date">2026 年 12 月 19 日　 ·　 技术报告　 1.0.0-rc.1</div>
+</div>
+<figure><div class="plate"><div><div class="picture"><img class="whole" alt="西装原图" src="../data/images/a71d577789c7ff65d6ff8e9712231614.png"></div><small>A　嵌线袋 · 素面</small></div><div><div class="picture"><img class="whole" alt="西装原图" src="../data/images/a67a28c94eef901e7aa1230b917e6481.png"></div><small>B　嵌线袋 · 细直条</small></div><div><div class="picture"><img class="whole" alt="西装原图" src="../data/images/df075506a41dae33fea0ef296ee586c3.png"></div><small>C　贴袋 · 素面</small></div><div><div class="picture"><img class="whole" alt="西装原图" src="../data/images/d6fd07eebdda6eb54545b67a7800f2ff.png"></div><small>D　贴袋 · 细直条</small></div></div>
+<figcaption><b>图 1　同款腰袋在两种布面上的判断。</b>固定版型、平驳领和袋盖，A 与 B 是嵌线袋，C 与 D 是贴袋。用深度特征和灰度线条训练的两个局部分类器均把 B 判为贴袋，其余三款均答对。示例取自第 02 家族，在查看结果后选取。</figcaption></figure>
+<div class="abstract"><h3>摘要</h3>
+<p>从服装照片建立衣橱记录时，放大某个部位是否总能提高辨识率？我们用 12 个版型家族的 96 张合成西装图，比较整图与局部取景。对其中 64 款进行强制二选一时，改看局部后，驳领多答对 17 款，腰袋少答对 17 款。我们冻结视觉编码器，用另外 32 款训练线性分类器。与按部位固定选图的基准相比，两个部位都答对的西装从 33 款增至 48 款。但只用 32 维灰度线条特征的分类器，对腰袋的 64 个判断与深度特征分类器完全相同。按版型留一验证时，线条分类器还多答对 4 款腰袋。这批图支持检验分类方法与取景之间的关系，尚不足以证明腰袋辨识需要深度特征。</p></div>
+<div class="kw"><b>关键词</b>　服装结构　 ·　 受控图像　 ·　 线性分类　 ·　 配对评估　 ·　 跨版型验证</div>
+<h3><em>1</em>研究问题</h3>
+<p>图 1 中，A 与 B 的袋身相同，B 与 D 的布面相同。前一对要求模型在布面改变时维持判断，后一对要求它在袋身改变时作出区分。两种要求必须同时成立。一个总是回答“贴袋”的分类器不会受条纹影响，却无法答对这四款西装。</p>
+<p class="tipline">我们据此提出两个问题。对同一件衣物，放大局部的收益是否取决于目标部位？如果重新训练分类层可以改善表现，只看线条分布的简单方法又能做到哪一步？</p></section><footer><span>雲裳 Aetheria　 ·　 服装视觉研究</span><span>1　 /　 5</span></footer></article><article><header><span>AETHERIA</span><span>SUIT BENCHMARK　 /　 TECHNICAL REPORT</span></header><section><h2><em>2</em>数据与方法</h2>
+<h3><em>2.1</em>控制设计变量</h3>
+<p>我们将服装、部位与属性分开记录，参考 Fashionpedia 的属性组织方式 [1]。每个家族固定衣长、肩斜、底色、袋盖和部位位置，交叉两种驳领、两种袋身和两种布面，形成八款正面西装。所有图片均由同一程序绘制，尺寸为 640 × 800 像素，类别由设计参数给定。</p>
+<figure><div class="plate"><div><div class="crop" style="width:78.009px"><img alt="驳领实际取景" style="width:376.4706%;left:-201.7647%;top:-17.7489%" src="../data/images/a71d577789c7ff65d6ff8e9712231614.png"></div><small>平驳领</small></div><div><div class="crop" style="width:78.009px"><img alt="驳领实际取景" style="width:376.4706%;left:-201.7647%;top:-17.7489%" src="../data/images/c4b25eb01e73828248b3fcc4aa843ace.png"></div><small>戗驳领</small></div><div><div class="crop" style="width:76.884px"><img alt="腰袋实际取景" style="width:378.6982%;left:-211.8343%;top:-168.6695%" src="../data/images/a67a28c94eef901e7aa1230b917e6481.png"></div><small>嵌线袋</small></div><div><div class="crop" style="width:76.884px"><img alt="腰袋实际取景" style="width:378.6982%;left:-211.8343%;top:-168.6695%" src="../data/images/d6fd07eebdda6eb54545b67a7800f2ff.png"></div><small>贴袋</small></div></div><figcaption><b>图 2　模型实际接收的局部范围。</b>左两幅固定嵌线袋和素面，右两幅固定平驳领和细直条。展示保留原始比例，模型随后将各自的输入缩放至 224 × 224 像素。</figcaption></figure>
+<p>同一家族内，替换驳领或腰袋时，目标区域以外的像素保持不变。另一部位的变化可能完全不影响裁片。96 张整图各不相同，按裁片像素去重后，每个部位只有 48 幅不同输入。我们按家族分组，防止同一版型的变体同时进入训练和评估。</p>
+<h3><em>2.2</em>先复现取景差异，再训练分类层</h3>
+<p>本研究使用基于 SigLIP 2 的服装属性模型 [2, 3]。从干净背景提取衣物外框，按外框比例裁取画面右侧的驳嘴或腰袋。每个部位用两个类别的原始输出之差打分。令 <i>μ</i><sub>0</sub>、<i>μ</i><sub>1</sub> 为训练组中两类分数均值，分类分界取两者的中点。</p>
+<div class="eq">d(x) = z<sub>1</sub>(x) − z<sub>0</sub>(x) − (μ<sub>1</sub> + μ<sub>0</sub>) / 2</div>
+<p>当 <i>d</i>(<i>x</i>) 大于零，驳领判为戗驳领，腰袋判为贴袋。其余分别判为平驳领和嵌线袋。各部位与视图分别校准，因此整图与局部的差异包含取景及分界的共同影响。</p>
+<p>新分类器读取最后一层图块向量的均值 [4]，将每幅图的 768 维特征缩放至单位长度，再按部位和视图拟合带截距的 L2 逻辑回归。固定 C = 1，使用 L-BFGS 求解，收敛容差为 10<sup>−8</sup>，迭代上限为 2,000 次。每个分类器拟合 769 个参数，视觉编码器保持冻结。</p>
+<h3><em>2.3</em>评估范围</h3>
+<p>主切分用四个家族的 32 款拟合，另八个家族的 64 款评估。另做 12 轮留一家族验证，每轮以 88 款拟合、8 款评估。两条路径共用图片。原切分的历史结果在设计训练实验时已知，本文将其作为回顾性比较。</p></section><footer><span>雲裳 Aetheria　 ·　 服装视觉研究</span><span>2　 /　 5</span></footer></article><article><header><span>AETHERIA</span><span>SUIT BENCHMARK　 /　 TECHNICAL REPORT</span></header><section><h2><em>3</em>辨识结果</h2>
+<p>先逐件比较原模型。整图与局部各答对 76 项，但其中 60 项改变了正误状态。只看总分，两个部位方向相反的变化会彼此抵消。</p>
+<div class="cap"><b>表 1　原模型的整图和局部判断。</b>每个部位 64 题。改对与改错均从整图转向局部计算。</div>
+<table><thead><tr><th>部位</th><th>整图正确</th><th>局部正确</th><th>改对</th><th>改错</th><th>净差</th></tr></thead><tbody>
+<tr><td>驳领</td><td>33</td><td>50</td><td>24</td><td>7</td><td>+17</td></tr>
+<tr><td>腰袋</td><td>43</td><td>26</td><td>6</td><td>23</td><td>−17</td></tr>
+<tr class="line"><td>合计</td><td>76</td><td>76</td><td>30</td><td>30</td><td>0</td></tr></tbody></table>
+<h3><em>3.1</em>固定分工提供了更强的对照</h3>
+<p>按上述历史结果，驳领固定看局部、腰袋固定看整图，无需训练便可答对 93/128 项。我们把这一组合设为训练实验的参照。主候选 E4 也对每件衣物编码两次，分别读取两个局部。</p>
+<div class="cap"><b>表 2　同一批图上的两条评估路径。</b>各列均为答对的件数。双对指同一件西装的两项均答对。</div>
+<table><thead><tr><th>方法</th><th colspan="3">原切分　每列 /64</th><th colspan="3">留一家族　每列 /96</th></tr><tr><th>输入与分类方式</th><th>驳领</th><th>腰袋</th><th>双对</th><th>驳领</th><th>腰袋</th><th>双对</th></tr></thead><tbody>
+<tr><td>E1　原分类层，整图</td><td>33</td><td>43</td><td>22</td><td>50</td><td>62</td><td>31</td></tr>
+<tr><td>E2　原分类层，局部</td><td>50</td><td>26</td><td>22</td><td>78</td><td>38</td><td>32</td></tr>
+<tr class="line"><td>固定分工，驳领 E2、腰袋 E1</td><td>50</td><td>43</td><td>33</td><td>78</td><td>62</td><td>51</td></tr>
+<tr><td>E3　新分类层，整图</td><td>46</td><td>43</td><td>32</td><td>76</td><td>72</td><td>56</td></tr>
+<tr class="highlight"><td>E4　新分类层，局部</td><td>52</td><td>60</td><td>48</td><td>84</td><td>88</td><td>77</td></tr>
+<tr><td>G2　灰度线条，局部</td><td>46</td><td>60</td><td>44</td><td>72</td><td>92</td><td>70</td></tr></tbody></table>
+<p class="fn">E1 至 E4 构成取景与分类方式的交叉比较。G2 是预先指定的简单图像对照。仓库同时提供整图线条与两组只调整分数方向及门槛的结果。</p>
+<h3><em>3.2</em>改善集中在哪里</h3>
+<p>E4 合计答对 112/128 项。腰袋改对 20 款、改错 3 款，八个家族中七个净增，一个持平。嵌线袋答对 28/32，贴袋答对 32/32。驳领净增两款，但有四款从正确变为错误。平驳领全部答对，戗驳领只答对 20/32。</p>
+<p>实验前约定腰袋至少答对 48 款、至少五个家族净增、两类各至少答对 20 款，驳领至少答对 50 款。留一家族时，腰袋总数须增加，驳领不得退步。E4 达到这些工程条件，不能据此推断市场表现或统计显著性。</p></section><footer><span>雲裳 Aetheria　 ·　 服装视觉研究</span><span>3　 /　 5</span></footer></article><article><header><span>AETHERIA</span><span>SUIT BENCHMARK　 /　 TECHNICAL REPORT</span></header><section><h2><em>4</em>模型依赖哪些线索</h2>
+<h3><em>4.1</em>排序、判断与稳定性</h3>
+<p>将同一版型的两种腰袋配成一对。即使贴袋的得分更高，两件也可能同时落在分类分界的一侧。我们分别记录正类是否排在前面、两件是否都答对，以及只换布面时答案会不会改变。</p>
+<div class="cap"><b>表 3　原切分的配对检查。</b>每列 32 对，末列为 16 组。各列重复使用同一批图。</div>
+<table><thead><tr><th>部位与方法</th><th>结构排序正确</th><th>换结构双对</th><th>换布面改答 ↓</th><th>换布面双对</th><th>四格全对</th></tr></thead><tbody>
+<tr><td>驳领　E2</td><td>30</td><td>18</td><td>10</td><td>20</td><td>6</td></tr>
+<tr class="highlight"><td>驳领　E4</td><td>32</td><td>20</td><td>4</td><td>24</td><td>8</td></tr>
+<tr><td>腰袋　E1</td><td>30</td><td>11</td><td>7</td><td>18</td><td>3</td></tr>
+<tr class="highlight"><td>腰袋　E4</td><td>32</td><td>28</td><td>4</td><td>28</td><td>12</td></tr></tbody></table>
+<p class="fn">每个家族固定另一个部位，交叉两种目标结构与两种布面形成四格。须四款都答对才计入末列。E4 的两项结构排序均为 32/32，但没有一项达到逐件全对。</p>
+<h3><em>4.2</em>移动分界能否解释全部改善</h3>
+<p>原模型读取局部时，32 对中只有 12 对的贴袋得分较高，另 20 对排反。在保持分数方向的条件下，每个排反的配对最多答对一件。任何单一门槛最多答对 12 × 2 + 20 = 44 件。即使允许在训练组选择相反方向，整图和局部两个分差对照分别只答对 44、32 件腰袋。</p>
+<h3><em>4.3</em>简单线条能否复现答案</h3>
+<p>形状与纹理可能提供不同的分类线索 [5]。我们将灰度图分成 4 × 4 格，每格计算水平、垂直相邻像素的平均绝对差，以这 32 个数训练相同类型的线性分类器。G2 和 E4 在原切分的腰袋上逐题一致。按家族留一时，G2 独自答对四款，E4 没有独自答对的款式。</p>
+<p>四个共同错误均来自带盖、细直条的嵌线袋。两种驳领共用相同的袋身裁片，实际只涉及两幅不同图像。错误重合提示应优先检查绘图规律，但不能证明两个模型使用同一机制。袋盖在家族内固定，也无法单独估计袋盖的影响。</p>
+<h3><em>4.4</em>遮挡及标签交换</h3>
+<p>遮住两侧目标区域后，每对图像像素相同，新分类器的答案逐对一致，各答对 32/64。逐家族交换训练标签共 16 种组合。全部反转后，驳领和腰袋分别只对 12、4 款。个别交换组合却分别达到 56、62 款。腰袋多对的两款共用一幅裁片。我们保留原标签模型，未从交换结果中挑选参数。</p></section><footer><span>雲裳 Aetheria　 ·　 服装视觉研究</span><span>4　 /　 5</span></footer></article><article><header><span>AETHERIA</span><span>SUIT BENCHMARK　 /　 TECHNICAL REPORT</span></header><section><h2><em>5</em>结论与适用范围</h2>
+<p>用局部特征重新训练线性分类器后，两项同时正确的西装由 33 款增至 48 款。在线条对照中，腰袋也答对了 60 款。若要区分服装结构与绘制习惯，应让同一种袋身以独立画法出现，并在新家族上重复配对检查。</p>
+<p>本研究只有 12 个家族，两个评估分组并不独立。评价对象是固定背景上的正面单件，所有方法都必须给出答案。结果不能直接推广到穿着照、遮挡、未知款式或用户偏好。</p>
+<h3><em>5.1</em>在多来源服装入柜研究中的位置</h3>
+<p>一件衣物可能有商品图、上身照和局部细节图。建立记录时，系统需要分别判断每个属性由哪张图支持。图 1 展示了一个起点。即使衣物完整可见，同一幅图也未必适合回答所有问题。</p>
+<p>在配套技术文章《识别一件衣服，第二眼该看哪里？》中，我们还讨论了三类实物研究。这些材料有各自的样本和使用条件。以下只交代问题之间的关系，复现包不包含这些实物，也不核验其数值。</p>
+<p><b>看得见时能否识别。</b>用实物前领比较原有分数、重新定界和分类层训练，并检查改善是否只集中于常见领型。若总是回答同一类也能得到高分，就需要分开报告每类的得失。</p>
+<p><b>证据不足时是否留空。</b>把目标完全移出画面、只剩局部与完整可见分开计分。补入第二张照片时，除了判断答案是否正确，还检查支持答案的部位是否实际出现在所引用的照片中。</p>
+<p><b>多看一次值不值得。</b>跨来源验证需要检查方向、裁图与样本构成。计算资源的规划则要同时记录新补对了几件、原先正确的判断损失了几件，以及额外计算耗时。单机计时不能直接给出多卡吞吐量。</p>
+<h3><em>5.2</em>复现与版本</h3>
+<p>本地审阅版提供 96 张原图、标注、逐件预测以及可复跑的 L3 推理与 L4 训练程序。训练和评估在 CPU 上完成。独立核算从逐件判断重建表格。同机两个独立环境重训结果一致，尚未跨机验证。使用范围见仓库的 LICENSE 与 THIRD_PARTY.md。</p>
+<h3>参考资料</h3>
+<ol class="refs">
+<li>Jia M, et al. <a href="https://arxiv.org/abs/2004.12276">Fashionpedia: Ontology, Segmentation, and an Attribute Localization Dataset.</a> ECCV, 2020.</li>
+<li>Tschannen M, et al. <a href="https://arxiv.org/abs/2502.14786">SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features.</a> arXiv:2502.14786, 2025.</li>
+<li>resoa. <a href="https://huggingface.co/resoa/garment-attributes/tree/46d1d8f60b2eed2e86b67a27591646ded05386f7">garment-attributes</a>. Hugging Face, revision 46d1d8f60b2e. Full identifier in get_model.py.</li>
+<li>Hugging Face. <a href="https://github.com/huggingface/transformers/blob/v4.57.6/src/transformers/models/siglip/modeling_siglip.py">Transformers 4.57.6, SiglipForImageClassification.</a> Model implementation.</li>
+<li>Geirhos R, et al. <a href="https://arxiv.org/abs/1811.12231">ImageNet-trained CNNs are biased towards texture; increasing shape bias improves accuracy and robustness.</a> ICLR, 2019.</li>
+</ol></section><footer><span>雲裳 Aetheria　 ·　 服装视觉研究</span><span>5　 /　 5</span></footer></article></body></html>

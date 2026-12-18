@@ -1,0 +1,27 @@
+# Execution surfaces, caches, derived data and local credentials
+.venv/
+venv/
+model/
+runs/
+__pycache__/
+*.py[cod]
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.npz
+*.npy
+*.weights.json
+*.download
+.env*
+*.pem
+*.key
+*.log
+*.zip
+*.bak
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.ruff_cache/
+.DS_Store
+Thumbs.db

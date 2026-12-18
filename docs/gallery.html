@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>只换布面，判断会变吗？ · Aetheria 西装结构实验</title>
+<style>
+:root{color-scheme:light;--paper:#f8f6ef;--ink:#192f29;--green:#15483b;--mid:#53665c;--rule:#c8d0c5;--red:#963f25;--pale:#e7eae1;--serif:Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1160px,93%);margin:auto;padding:22px 0 40px}
+header,.bar,.pair,.mast,.caption,.scoreline,.closing{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--green);padding-bottom:13px;color:var(--mid);font-size:14px}
+.brand{font:normal 19px/1.1 Georgia,serif;letter-spacing:.18em;color:var(--green)}
+.mast{padding:24px 0 28px;align-items:flex-end}
+h1,h2,p,figure,fieldset{margin:0}
+h1{font:600 clamp(32px,3.6vw,48px)/1.35 var(--serif);color:var(--green)}
+.lead{margin-top:7px;color:var(--mid)}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--rule);background:transparent;border-radius:3px;padding:7px 11px;min-height:40px;max-width:100%}
+select{width:100%;background:#fffdf7;font-size:15px;padding-inline:8px 2px}
+button:hover,select:hover{border-color:var(--green)}
+:focus-visible{outline:3px solid #ad6e2a;outline-offset:3px}
+.textbtn{border:none;border-bottom:1px solid var(--green);border-radius:0;padding:3px 0;min-height:32px;white-space:nowrap;color:var(--green);font-size:14px}
+.textbtn:hover{color:var(--red)}
+.panel{display:grid;grid-template-columns:minmax(262px,28%) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.controls{display:grid;align-content:start;gap:17px}
+fieldset{padding:0;border:0;min-width:0}
+label,legend,.label{display:block;font-size:14px;color:var(--mid);padding:0;margin-bottom:5px;line-height:1.5}
+.pair{gap:6px}
+.pair>*{flex:1;min-width:0}
+.pair button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.pair button[aria-pressed=false]:hover{background:var(--pale)}
+.selectors,.methods{display:grid;gap:12px;min-width:0}
+.selectors{grid-template-columns:1fr 1fr}
+.selectors>div,.methods>div{min-width:0}
+.group-nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.group-nav button{color:var(--green);font-size:14px}
+.tip,.micro,.notation{font-size:14px;color:var(--mid);line-height:1.7}
+.tip{padding:13px 0;border-top:1px solid var(--rule)}
+.tip b{display:block;color:var(--green);margin-bottom:3px}
+.bar{margin-bottom:10px}
+.bar h2{font-size:17px;letter-spacing:.02em;font-weight:600}
+.bar .pair{max-width:168px;flex:1}
+.bar button{font-size:14px;padding:5px 7px;white-space:nowrap;min-height:36px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.coltitle{color:var(--green);font-size:15px;letter-spacing:.08em;text-align:center;border-top:1px solid var(--green);padding-top:8px;margin-bottom:-10px;font-weight:600}
+.frame{position:relative;overflow:hidden;background:#ebe9df;width:100%;display:block;min-height:0;border:0;padding:0;border-radius:0;cursor:zoom-in;aspect-ratio:var(--aspect)}
+.frame img{position:absolute;top:var(--offset);left:0;display:block;width:100%;height:auto}
+.full .frame{aspect-ratio:1.6}
+.full .frame img{height:100%;object-fit:contain;top:0}
+.missing{font-size:13px;padding:8px;display:grid;place-items:center;min-height:70px;color:var(--red)}
+.caption{padding:7px 1px 4px;letter-spacing:.01em;border-bottom:1px solid var(--rule);font-size:15px}
+.caption span{font-size:13px;color:var(--mid)}
+.caption b{font-weight:600}
+.verdict{display:grid;grid-template-columns:minmax(45px,1fr) auto 3em;align-items:baseline;gap:6px;padding:3px 1px 0;font-size:15px}
+.verdict b{font:600 14px/1.5 system-ui,sans-serif;letter-spacing:.025em;color:var(--mid)}
+.verdict em{font-style:normal;font-size:13px;text-align:right}
+.good{color:var(--green)}
+.bad,.bad b{color:var(--red);font-weight:600}
+.notation{margin-top:12px}
+.results{border-top:1px solid var(--green);padding-top:16px;margin-top:18px;display:grid;grid-template-columns:minmax(260px,38%) 1fr;gap:26px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:500;color:var(--mid);font-size:13px}
+th,td{text-align:right;padding:3px 0;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;font-weight:600}
+tbody tr:first-child{border-top:1px solid var(--rule)}
+.readout{font-size:15px;align-self:center}
+.readout b{font-size:16px;color:var(--green)}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--mid)}
+summary{cursor:pointer;color:var(--green);font-weight:600;width:fit-content}
+details p{margin-top:9px;max-width:76em}
+footer>p{margin-top:12px}
+dialog{background:var(--paper);padding:16px;width:min(930px,94%);max-width:none;border:none;color:var(--ink);max-height:93vh}
+dialog::backdrop{background:rgba(9,22,17,.76)}
+dialog .closing{margin-bottom:10px}
+dialog .closing button{font-size:14px;min-width:60px}
+dialog img{max-width:100%;display:block;margin:auto;max-height:67vh}
+dialog .verdict,dialog .caption{max-width:540px;margin:auto}
+dialog .frame{cursor:default}
+dialog .frame img{max-height:none}
+[hidden]{display:none!important}
+@media(max-width:900px){
+  main{width:92%}.panel{grid-template-columns:1fr;gap:17px}
+  .controls{grid-template-columns:1fr 1fr;gap:13px 18px}
+  .methods,.tip{grid-column:1/-1}.methods{grid-template-columns:1fr 1fr;gap:18px}
+  .group-nav{display:none}.tip{padding:8px 0 0}.tip b{display:inline;margin-right:.6em}
+  .mast{padding:18px 0 22px}.lead{font-size:15px}
+}
+@media(max-width:600px){
+  main{width:94%;padding-top:16px}.brand{font-size:16px}header{font-size:12px}
+  .mast{display:grid;grid-template-columns:1fr auto;gap:6px 4px;padding:16px 0 14px}
+  .mast>div{display:contents}.lead{grid-column:1/-1;grid-row:2;margin:0;font-size:14px}
+  h1{font-size:clamp(21px,5.8vw,30px)}.textbtn{font-size:13px;min-height:26px}
+  .controls{grid-template-columns:1fr 1.45fr;gap:10px 9px}
+  .selectors,.methods{gap:8px}
+  label,legend{font-size:13px;margin-bottom:3px}
+  select,.pair button{font-size:14px;padding-inline:4px}
+  .tip,.notation{font-size:13px}.bar{gap:6px}.bar h2{font-size:14px}
+  .bar .pair{max-width:118px}.bar button{min-height:34px}
+  .grid{gap:14px 9px}.coltitle{font-size:14px;margin-bottom:-8px;padding-top:6px}
+  .caption,.verdict{font-size:14px;gap:3px}.caption span,.verdict em{font-size:12px}
+  .verdict{grid-template-columns:minmax(34px,1fr) auto 2.1em}.verdict b{font-size:13px}
+  .results{grid-template-columns:1fr;gap:10px}.readout{font-size:14px}
+  .full .frame{aspect-ratio:.86}dialog{padding:12px}
+}
+@media(max-width:375px){
+  .controls{grid-template-columns:1fr}.selectors,.methods{grid-column:1}
+  .methods{grid-template-columns:1fr}.caption{flex-wrap:wrap}
+  .bar .pair{max-width:104px}.bar h2{font-size:13px}
+  .verdict{font-size:13px}.verdict b{font-size:12px}.mast .textbtn{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">AETHERIA</span><span>西装结构实验　/　离线回放</span></header>
+<div class="mast">
+  <div><h1>只换布面，判断会变吗？</h1>
+  <p class="lead">横着看，同一结构换了布面。竖着看，同一布面换了结构。</p></div>
+  <button type="button" id="reset" class="textbtn">回到示例</button>
+</div>
+<noscript>请在浏览器中启用 JavaScript，再打开本地文件查看四格对照。</noscript>
+<div class="panel">
+  <aside class="controls" aria-label="选择对照条件">
+    <fieldset><legend>观察部位</legend><div class="pair" id="target">
+      <button type="button" data-value="pocket">腰袋</button><button type="button" data-value="lapel">驳领</button>
+    </div></fieldset>
+    <div class="selectors">
+      <div><label for="family">版型家族</label><select id="family"></select></div>
+      <div><label for="other" id="otherLabel">固定驳领</label><select id="other"></select></div>
+    </div>
+    <div class="group-nav"><button type="button" id="prev">← 上一组</button><button type="button" id="next">下一组 →</button></div>
+    <div class="methods">
+      <div><label for="first">方法一</label><select id="first"></select></div>
+      <div><label for="second">方法二</label><select id="second"></select></div>
+    </div>
+    <div class="tip" id="note"></div>
+  </aside>
+  <section aria-label="四格对照">
+    <div class="bar">
+      <h2 id="group"></h2>
+      <div class="pair" id="view" role="group" aria-label="查看范围">
+        <button type="button" data-value="band">局部</button><button type="button" data-value="full">整图</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="notation">点图可放大。局部仅为方便观察而截取，与模型实际取景有别。切换视图不会改变预测。</p>
+    <div class="results" aria-live="polite" aria-atomic="true">
+      <table aria-label="本组及全部主切分的答对数">
+        <thead><tr><th>方法</th><th>本组答对</th><th>全部答对</th></tr></thead>
+        <tbody id="counts"></tbody>
+      </table>
+      <div class="readout" id="readout"></div>
+    </div>
+  </section>
+</div>
+<footer>
+  <details><summary>方法与读图说明</summary>
+    <p>设计真值来自制图时指定的结构。每个部位按两种结构、两种布面组成四格。每个版型家族有两组，共 16 组。切换部位会重新组合这 64 张图。袋盖在家族内固定，不能单独据此推断袋盖的影响。</p>
+    <p>E1、E2 按原模型的两类分数之差判断。E3、E4 在固定的视觉特征上拟合新的线性分类器。S1、S2 只用原分差，在训练集选方向和分界。G1、G2 只用灰度图的线条变化训练分类器。</p>
+    <p>奇数方法看整图，偶数方法看相应部位的局部。固定分工对腰袋用 E1，对驳领用 E2。四格中显示实际使用的方法编号。所有方法都必须二选一。</p>
+  </details>
+  <p>本页回放已保存的预测，不执行实时推理。主切分用 4 个家族的 32 张图拟合或校准，另 8 个家族的 64 张图用于核对。全部图片由同一套程序绘制，结果仅描述这批合成图，不能推算实拍准确率。</p>
+</footer>
+</main>
+<dialog id="zoom" aria-labelledby="zoomtitle">
+  <div class="closing"><b id="zoomtitle"></b><button type="button" id="close">关闭</button></div>
+  <div id="zoomcontent"></div>
+</dialog>
+<script>
+'use strict';
+const {rows,initial}={"rows":[{"key":"0322e209594cf0905f4e36167c2e2991","family":6,"pocket":0,"lapel":1,"flap":1,"pattern":0,"band":{"pocket":[435,601],"lapel":[77,250]},"pred":{"pocket":{"E1":1,"E2":1,"E3":0,"E4":0,"S1":1,"S2":1,"G1":0,"G2":0},"lapel":{"E1":0,"E2":1,"E3":1,"E4":1,"S1":0,"S2":1,"G1":0,"G2":1}}},{"key":"041ea77a3e4f5e7ca2e72c9abadcce4d","family":7,"pocket":1,"lapel":0,"flap":1,"pattern":0,"band":{"pocket":[434,595],"lapel":[83,243]},"pred":{"pocket":{"E1":1,"E2":0,"E3":1,"E4":1,"S1":1,"S2":0,"G1":1,"G2":1},"lapel":{"E1":0,"E2":0,"E3":1,"E4":0,"S1":0,"S2":0,"G1":0,"G2":0}}},{"key":"07f722d344c66cb66c921265a32db5bd","family":3,"pocket":1,"lapel":1,"flap":0,"pattern":0,"band":{"pocket":[394,549],"lapel":[69,230]},"pred":{"pocket":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1},"lapel":{"E1":0,"E2":1,"E3":1,"E4":0,"S1":0,"S2":1,"G1":1,"G2":1}}},{"key":"082de7663aaf8e8b323fb1ac16afd7fd","family":6,"pocket":0,"lapel":0,"flap":1,"pattern":1,"band":{"pocket":[435,601],"lapel":[77,250]},"pred":{"pocket":{"E1":1,"E2":1,"E3":0,"E4":0,"S1":1,"S2":1,"G1":1,"G2":0},"lapel":{"E1":0,"E2":0,"E3":1,"E4":0,"S1":1,"S2":0,"G1":0,"G2":1}}},{"key":"0949130b14048366446f78f35935c838","family":4,"pocket":0,"lapel":0,"flap":1,"pattern":1,"band":{"pocket":[440,587],"lapel":[80,253]},"pred":{"pocket":{"E1":1,"E2":0,"E3":0,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1},"lapel":{"E1":1,"E2":0,"E3":1,"E4":0,"S1":1,"S2":0,"G1":0,"G2":1}}},{"key":"0b3d0eb0d684c993834174cc9d5c61c5","family":4,"pocket":1,"lapel":1,"flap":1,"pattern":0,"band":{"pocket":[440,587],"lapel":[80,253]},"pred":{"pocket":{"E1":0,"E2":1,"E3":1,"E4":1,"S1":0,"S2":1,"G1":0,"G2":1},"lapel":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":0,"G2":1}}},{"key":"132c2a6f63dab973d74339c988d08f1f","family":8,"pocket":1,"lapel":0,"flap":0,"pattern":1,"band":{"pocket":[452,613],"lapel":[92,255]},"pred":{"pocket":{"E1":0,"E2":0,"E3":1,"E4":1,"S1":0,"S2":1,"G1":1,"G2":1},"lapel":{"E1":1,"E2":0,"E3":0,"E4":0,"S1":1,"S2":0,"G1":1,"G2":1}}},{"key":"1831a20d1b89b7c65bb2918ead3f29a7","family":4,"pocket":0,"lapel":1,"flap":1,"pattern":1,"band":{"pocket":[440,587],"lapel":[80,253]},"pred":{"pocket":{"E1":0,"E2":0,"E3":0,"E4":1,"S1":0,"S2":1,"G1":1,"G2":1},"lapel":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1}}},{"key":"18dfea06a4976c7ad1ec5b18b67a76e3","family":4,"pocket":0,"lapel":1,"flap":1,"pattern":0,"band":{"pocket":[440,587],"lapel":[80,253]},"pred":{"pocket":{"E1":0,"E2":1,"E3":0,"E4":0,"S1":0,"S2":1,"G1":0,"G2":0},"lapel":{"E1":0,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":0,"G2":1}}},{"key":"270786ecc5cb60c837c868c286c60c3b","family":2,"pocket":1,"lapel":1,"flap":1,"pattern":0,"band":{"pocket":[418,578],"lapel":[64,225]},"pred":{"pocket":{"E1":0,"E2":0,"E3":1,"E4":1,"S1":0,"S2":1,"G1":0,"G2":1},"lapel":{"E1":0,"E2":1,"E3":1,"E4":1,"S1":0,"S2":1,"G1":1,"G2":0}}},{"key":"27228eeaba91f8880a5014f5b88a9c2a","family":5,"pocket":1,"lapel":0,"flap":0,"pattern":0,"band":{"pocket":[459,623],"lapel":[89,265]},"pred":{"pocket":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":0,"G2":1},"lapel":{"E1":0,"E2":0,"E3":1,"E4":0,"S1":0,"S2":0,"G1":0,"G2":0}}},{"key":"2b9a1a4cd93719ce2b1c704aadaf34a4","family":7,"pocket":0,"lapel":1,"flap":1,"pattern":1,"band":{"pocket":[434,595],"lapel":[83,243]},"pred":{"pocket":{"E1":0,"E2":0,"E3":0,"E4":0,"S1":0,"S2":0,"G1":1,"G2":0},"lapel":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1}}},{"key":"315bfd6bcbe45547845f1e61bf8b3243","family":3,"pocket":0,"lapel":1,"flap":0,"pattern":1,"band":{"pocket":[394,549],"lapel":[69,230]},"pred":{"pocket":{"E1":0,"E2":1,"E3":1,"E4":0,"S1":0,"S2":1,"G1":1,"G2":0},"lapel":{"E1":0,"E2":0,"E3":1,"E4":0,"S1":0,"S2":0,"G1":1,"G2":1}}},{"key":"3a1b3e5fd4dc06d1dfe2ea1de9d1553a","family":7,"pocket":1,"lapel":1,"flap":1,"pattern":1,"band":{"pocket":[434,595],"lapel":[83,243]},"pred":{"pocket":{"E1":1,"E2":0,"E3":1,"E4":1,"S1":1,"S2":0,"G1":1,"G2":1},"lapel":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1}}},{"key":"3aaef4090dc062e8287eb48f11fbe20e","family":1,"pocket":0,"lapel":1,"flap":0,"pattern":1,"band":{"pocket":[441,598],"lapel":[101,252]},"pred":{"pocket":{"E1":1,"E2":1,"E3":1,"E4":0,"S1":1,"S2":1,"G1":1,"G2":0},"lapel":{"E1":1,"E2":0,"E3":1,"E4":0,"S1":1,"S2":0,"G1":1,"G2":1}}},{"key":"3d682b0b717e1add7590e703d6f54980","family":1,"pocket":0,"lapel":1,"flap":0,"pattern":0,"band":{"pocket":[441,598],"lapel":[101,252]},"pred":{"pocket":{"E1":0,"E2":1,"E3":1,"E4":0,"S1":0,"S2":1,"G1":0,"G2":0},"lapel":{"E1":0,"E2":0,"E3":1,"E4":0,"S1":0,"S2":0,"G1":1,"G2":1}}},{"key":"4792f4e31f4767bf4160b313b432f58e","family":5,"pocket":1,"lapel":0,"flap":0,"pattern":1,"band":{"pocket":[459,623],"lapel":[89,265]},"pred":{"pocket":{"E1":1,"E2":0,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1},"lapel":{"E1":1,"E2":0,"E3":1,"E4":0,"S1":1,"S2":0,"G1":1,"G2":1}}},{"key":"47e4e8942d4a4aace5b5efa03b093597","family":7,"pocket":1,"lapel":0,"flap":1,"pattern":1,"band":{"pocket":[434,595],"lapel":[83,243]},"pred":{"pocket":{"E1":1,"E2":0,"E3":1,"E4":1,"S1":1,"S2":0,"G1":1,"G2":1},"lapel":{"E1":1,"E2":0,"E3":0,"E4":0,"S1":1,"S2":0,"G1":1,"G2":1}}},{"key":"4aad413d9d3b6439111b37b4bd82650c","family":4,"pocket":1,"lapel":0,"flap":1,"pattern":0,"band":{"pocket":[440,587],"lapel":[80,253]},"pred":{"pocket":{"E1":0,"E2":1,"E3":1,"E4":1,"S1":0,"S2":1,"G1":0,"G2":1},"lapel":{"E1":0,"E2":0,"E3":0,"E4":0,"S1":1,"S2":0,"G1":0,"G2":0}}},{"key":"4bfab7f4d69a316dde247520917bb953","family":8,"pocket":0,"lapel":0,"flap":0,"pattern":0,"band":{"pocket":[452,613],"lapel":[92,255]},"pred":{"pocket":{"E1":0,"E2":0,"E3":0,"E4":0,"S1":0,"S2":1,"G1":0,"G2":0},"lapel":{"E1":0,"E2":0,"E3":0,"E4":0,"S1":0,"S2":0,"G1":0,"G2":0}}},{"key":"563a0a5db079a6fb400d2773131e2951","family":7,"pocket":1,"lapel":1,"flap":1,"pattern":0,"band":{"pocket":[434,595],"lapel":[83,243]},"pred":{"pocket":{"E1":1,"E2":0,"E3":0,"E4":1,"S1":1,"S2":0,"G1":1,"G2":1},"lapel":{"E1":0,"E2":0,"E3":1,"E4":1,"S1":0,"S2":0,"G1":0,"G2":0}}},{"key":"5ff983cadd14afb34d53e83374563c5c","family":1,"pocket":0,"lapel":0,"flap":0,"pattern":1,"band":{"pocket":[441,598],"lapel":[101,252]},"pred":{"pocket":{"E1":1,"E2":1,"E3":1,"E4":0,"S1":1,"S2":1,"G1":1,"G2":0},"lapel":{"E1":1,"E2":0,"E3":1,"E4":0,"S1":1,"S2":0,"G1":1,"G2":0}}},{"key":"670a3cbb2cdccd891e4ba5886a9a7b41","family":8,"pocket":0,"lapel":1,"flap":0,"pattern":1,"band":{"pocket":[452,613],"lapel":[92,255]},"pred":{"pocket":{"E1":0,"E2":1,"E3":0,"E4":0,"S1":0,"S2":1,"G1":1,"G2":0},"lapel":{"E1":1,"E2":0,"E3":1,"E4":0,"S1":1,"S2":0,"G1":1,"G2":1}}},{"key":"6721e2d21981ea9a3d201c3e3c1ad516","family":6,"pocket":1,"lapel":1,"flap":1,"pattern":0,"band":{"pocket":[435,601],"lapel":[77,250]},"pred":{"pocket":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":0,"G2":1},"lapel":{"E1":0,"E2":1,"E3":1,"E4":1,"S1":0,"S2":1,"G1":0,"G2":1}}},{"key":"681bb5f9961f400e16355f890c36b8dc","family":3,"pocket":0,"lapel":0,"flap":0,"pattern":1,"band":{"pocket":[394,549],"lapel":[69,230]},"pred":{"pocket":{"E1":0,"E2":1,"E3":1,"E4":0,"S1":0,"S2":1,"G1":1,"G2":0},"lapel":{"E1":0,"E2":0,"E3":1,"E4":0,"S1":1,"S2":0,"G1":1,"G2":1}}},{"key":"6d2b389d686e31f1d96cd30c2d1ff6b7","family":5,"pocket":1,"lapel":1,"flap":0,"pattern":1,"band":{"pocket":[459,623],"lapel":[89,265]},"pred":{"pocket":{"E1":1,"E2":0,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1},"lapel":{"E1":0,"E2":0,"E3":1,"E4":1,"S1":1,"S2":0,"G1":1,"G2":1}}},{"key":"6e8837b0a6ceeb4170ef32623273fea4","family":4,"pocket":0,"lapel":0,"flap":1,"pattern":0,"band":{"pocket":[440,587],"lapel":[80,253]},"pred":{"pocket":{"E1":0,"E2":1,"E3":0,"E4":0,"S1":0,"S2":1,"G1":0,"G2":0},"lapel":{"E1":0,"E2":0,"E3":0,"E4":0,"S1":1,"S2":0,"G1":0,"G2":0}}},{"key":"73e2c700df49220763d7ad85fb85fb79","family":8,"pocket":1,"lapel":0,"flap":0,"pattern":0,"band":{"pocket":[452,613],"lapel":[92,255]},"pred":{"pocket":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":0,"G2":1},"lapel":{"E1":0,"E2":0,"E3":1,"E4":0,"S1":0,"S2":0,"G1":0,"G2":0}}},{"key":"75814dbf0a8b20bd8f3c0f3c0dbd8821","family":1,"pocket":0,"lapel":0,"flap":0,"pattern":0,"band":{"pocket":[441,598],"lapel":[101,252]},"pred":{"pocket":{"E1":0,"E2":1,"E3":1,"E4":0,"S1":0,"S2":1,"G1":0,"G2":0},"lapel":{"E1":0,"E2":0,"E3":0,"E4":0,"S1":0,"S2":0,"G1":1,"G2":0}}},{"key":"75dda6738fbdd8fd5eef3ecd27811f4c","family":1,"pocket":1,"lapel":1,"flap":0,"pattern":0,"band":{"pocket":[441,598],"lapel":[101,252]},"pred":{"pocket":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1},"lapel":{"E1":0,"E2":0,"E3":1,"E4":0,"S1":0,"S2":0,"G1":1,"G2":1}}},{"key":"7747c0e63b9b94b0902c35492d12f3d4","family":6,"pocket":1,"lapel":0,"flap":1,"pattern":0,"band":{"pocket":[435,601],"lapel":[77,250]},"pred":{"pocket":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":0,"G2":1},"lapel":{"E1":0,"E2":0,"E3":1,"E4":0,"S1":0,"S2":0,"G1":0,"G2":0}}},{"key":"785d6109b828b504df198d58963680d3","family":6,"pocket":0,"lapel":0,"flap":1,"pattern":0,"band":{"pocket":[435,601],"lapel":[77,250]},"pred":{"pocket":{"E1":1,"E2":1,"E3":1,"E4":0,"S1":1,"S2":1,"G1":0,"G2":0},"lapel":{"E1":0,"E2":0,"E3":1,"E4":0,"S1":0,"S2":0,"G1":0,"G2":0}}},{"key":"7af5208f77da334d736f5cbcebf565d7","family":2,"pocket":1,"lapel":1,"flap":1,"pattern":1,"band":{"pocket":[418,578],"lapel":[64,225]},"pred":{"pocket":{"E1":0,"E2":0,"E3":0,"E4":1,"S1":0,"S2":0,"G1":1,"G2":1},"lapel":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1}}},{"key":"8a99e8b7efb154e92f3deea485f8eb9c","family":5,"pocket":0,"lapel":0,"flap":0,"pattern":0,"band":{"pocket":[459,623],"lapel":[89,265]},"pred":{"pocket":{"E1":0,"E2":0,"E3":0,"E4":0,"S1":0,"S2":0,"G1":0,"G2":0},"lapel":{"E1":0,"E2":0,"E3":1,"E4":0,"S1":0,"S2":0,"G1":0,"G2":0}}},{"key":"8add5b0ccaf6250dacf899056df31317","family":5,"pocket":0,"lapel":1,"flap":0,"pattern":1,"band":{"pocket":[459,623],"lapel":[89,265]},"pred":{"pocket":{"E1":0,"E2":0,"E3":1,"E4":0,"S1":0,"S2":0,"G1":1,"G2":0},"lapel":{"E1":1,"E2":0,"E3":1,"E4":1,"S1":1,"S2":0,"G1":1,"G2":1}}},{"key":"8eba729ae07a99d46b26b90b28d3ca70","family":1,"pocket":1,"lapel":1,"flap":0,"pattern":1,"band":{"pocket":[441,598],"lapel":[101,252]},"pred":{"pocket":{"E1":1,"E2":0,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1},"lapel":{"E1":1,"E2":0,"E3":1,"E4":0,"S1":1,"S2":0,"G1":1,"G2":1}}},{"key":"8ff3762835e6b373790f41602ca93484","family":5,"pocket":0,"lapel":0,"flap":0,"pattern":1,"band":{"pocket":[459,623],"lapel":[89,265]},"pred":{"pocket":{"E1":0,"E2":0,"E3":1,"E4":0,"S1":0,"S2":0,"G1":1,"G2":0},"lapel":{"E1":1,"E2":0,"E3":1,"E4":0,"S1":1,"S2":0,"G1":1,"G2":1}}},{"key":"903af5c54ba841cb518a5f7811bfb0af","family":1,"pocket":1,"lapel":0,"flap":0,"pattern":1,"band":{"pocket":[441,598],"lapel":[101,252]},"pred":{"pocket":{"E1":1,"E2":0,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1},"lapel":{"E1":1,"E2":0,"E3":1,"E4":0,"S1":1,"S2":0,"G1":1,"G2":0}}},{"key":"90473e04000634b62230106730d9840e","family":3,"pocket":0,"lapel":1,"flap":0,"pattern":0,"band":{"pocket":[394,549],"lapel":[69,230]},"pred":{"pocket":{"E1":0,"E2":1,"E3":1,"E4":0,"S1":0,"S2":1,"G1":0,"G2":0},"lapel":{"E1":0,"E2":1,"E3":1,"E4":0,"S1":0,"S2":1,"G1":1,"G2":1}}},{"key":"92bd27c319ed0e8a7d4bed1823a83584","family":1,"pocket":1,"lapel":0,"flap":0,"pattern":0,"band":{"pocket":[441,598],"lapel":[101,252]},"pred":{"pocket":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1},"lapel":{"E1":0,"E2":0,"E3":0,"E4":0,"S1":0,"S2":0,"G1":1,"G2":0}}},{"key":"9e50be0a26506ad3268554406cd70d75","family":3,"pocket":1,"lapel":0,"flap":0,"pattern":1,"band":{"pocket":[394,549],"lapel":[69,230]},"pred":{"pocket":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1},"lapel":{"E1":0,"E2":0,"E3":0,"E4":0,"S1":0,"S2":0,"G1":1,"G2":1}}},{"key":"9f1c20c0819694239633509996bb5225","family":8,"pocket":1,"lapel":1,"flap":0,"pattern":0,"band":{"pocket":[452,613],"lapel":[92,255]},"pred":{"pocket":{"E1":0,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":0,"G2":1},"lapel":{"E1":0,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":0,"G2":1}}},{"key":"9fe19acc12375c619a6a1bb823f46b1d","family":3,"pocket":0,"lapel":0,"flap":0,"pattern":0,"band":{"pocket":[394,549],"lapel":[69,230]},"pred":{"pocket":{"E1":0,"E2":1,"E3":1,"E4":0,"S1":0,"S2":1,"G1":0,"G2":0},"lapel":{"E1":0,"E2":1,"E3":0,"E4":0,"S1":0,"S2":1,"G1":1,"G2":0}}},{"key":"a67a28c94eef901e7aa1230b917e6481","family":2,"pocket":0,"lapel":0,"flap":1,"pattern":1,"band":{"pocket":[418,578],"lapel":[64,225]},"pred":{"pocket":{"E1":0,"E2":0,"E3":0,"E4":1,"S1":0,"S2":0,"G1":1,"G2":1},"lapel":{"E1":1,"E2":0,"E3":1,"E4":0,"S1":1,"S2":0,"G1":1,"G2":1}}},{"key":"a71d577789c7ff65d6ff8e9712231614","family":2,"pocket":0,"lapel":0,"flap":1,"pattern":0,"band":{"pocket":[418,578],"lapel":[64,225]},"pred":{"pocket":{"E1":0,"E2":1,"E3":1,"E4":0,"S1":0,"S2":1,"G1":0,"G2":0},"lapel":{"E1":0,"E2":0,"E3":0,"E4":0,"S1":0,"S2":0,"G1":1,"G2":0}}},{"key":"a732992e04cd37ba847ddfa4eb5aa972","family":4,"pocket":1,"lapel":1,"flap":1,"pattern":1,"band":{"pocket":[440,587],"lapel":[80,253]},"pred":{"pocket":{"E1":0,"E2":0,"E3":0,"E4":1,"S1":0,"S2":0,"G1":1,"G2":1},"lapel":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1}}},{"key":"a8b5d94a6a87a502c65a0f7b83ab2de8","family":7,"pocket":0,"lapel":1,"flap":1,"pattern":0,"band":{"pocket":[434,595],"lapel":[83,243]},"pred":{"pocket":{"E1":1,"E2":1,"E3":0,"E4":0,"S1":1,"S2":1,"G1":0,"G2":0},"lapel":{"E1":0,"E2":0,"E3":1,"E4":1,"S1":0,"S2":0,"G1":0,"G2":0}}},{"key":"ab1dea119b5782c9abc7f6f268c29eca","family":5,"pocket":0,"lapel":1,"flap":0,"pattern":0,"band":{"pocket":[459,623],"lapel":[89,265]},"pred":{"pocket":{"E1":0,"E2":0,"E3":0,"E4":0,"S1":0,"S2":0,"G1":0,"G2":0},"lapel":{"E1":0,"E2":1,"E3":1,"E4":1,"S1":0,"S2":1,"G1":0,"G2":1}}},{"key":"ad74bc2f6bcc5959abfeb5942caf7a09","family":2,"pocket":0,"lapel":1,"flap":1,"pattern":1,"band":{"pocket":[418,578],"lapel":[64,225]},"pred":{"pocket":{"E1":0,"E2":0,"E3":0,"E4":1,"S1":0,"S2":0,"G1":1,"G2":1},"lapel":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1}}},{"key":"b2f53b74c2f3cf661fa4fd8185f6f377","family":3,"pocket":1,"lapel":0,"flap":0,"pattern":0,"band":{"pocket":[394,549],"lapel":[69,230]},"pred":{"pocket":{"E1":0,"E2":1,"E3":1,"E4":1,"S1":0,"S2":1,"G1":1,"G2":1},"lapel":{"E1":0,"E2":1,"E3":0,"E4":0,"S1":0,"S2":1,"G1":1,"G2":0}}},{"key":"b3cda302189f2b6c93b8569873c90af8","family":6,"pocket":0,"lapel":1,"flap":1,"pattern":1,"band":{"pocket":[435,601],"lapel":[77,250]},"pred":{"pocket":{"E1":1,"E2":1,"E3":0,"E4":0,"S1":1,"S2":1,"G1":1,"G2":0},"lapel":{"E1":0,"E2":1,"E3":1,"E4":0,"S1":1,"S2":0,"G1":0,"G2":1}}},{"key":"b4451ca14f24a69b7268f793c86f505d","family":3,"pocket":1,"lapel":1,"flap":0,"pattern":1,"band":{"pocket":[394,549],"lapel":[69,230]},"pred":{"pocket":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1},"lapel":{"E1":0,"E2":0,"E3":1,"E4":0,"S1":0,"S2":0,"G1":1,"G2":1}}},{"key":"b5ac42ab4cd10cb3d13c08551f0884bb","family":8,"pocket":0,"lapel":1,"flap":0,"pattern":0,"band":{"pocket":[452,613],"lapel":[92,255]},"pred":{"pocket":{"E1":0,"E2":0,"E3":0,"E4":0,"S1":0,"S2":1,"G1":0,"G2":0},"lapel":{"E1":0,"E2":1,"E3":1,"E4":1,"S1":0,"S2":1,"G1":0,"G2":1}}},{"key":"c0a4af496ab51d085922c1a53de88b30","family":7,"pocket":0,"lapel":0,"flap":1,"pattern":0,"band":{"pocket":[434,595],"lapel":[83,243]},"pred":{"pocket":{"E1":1,"E2":1,"E3":1,"E4":0,"S1":1,"S2":1,"G1":0,"G2":0},"lapel":{"E1":0,"E2":0,"E3":1,"E4":0,"S1":0,"S2":0,"G1":0,"G2":0}}},{"key":"c400b6e8df69944df77a9450e043d832","family":6,"pocket":1,"lapel":0,"flap":1,"pattern":1,"band":{"pocket":[435,601],"lapel":[77,250]},"pred":{"pocket":{"E1":1,"E2":0,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1},"lapel":{"E1":0,"E2":0,"E3":1,"E4":0,"S1":1,"S2":0,"G1":0,"G2":1}}},{"key":"c4b25eb01e73828248b3fcc4aa843ace","family":2,"pocket":0,"lapel":1,"flap":1,"pattern":0,"band":{"pocket":[418,578],"lapel":[64,225]},"pred":{"pocket":{"E1":0,"E2":1,"E3":1,"E4":0,"S1":0,"S2":1,"G1":0,"G2":0},"lapel":{"E1":0,"E2":1,"E3":1,"E4":1,"S1":0,"S2":1,"G1":1,"G2":0}}},{"key":"cfbeabe22fb83dd857b190e62c893fae","family":6,"pocket":1,"lapel":1,"flap":1,"pattern":1,"band":{"pocket":[435,601],"lapel":[77,250]},"pred":{"pocket":{"E1":1,"E2":0,"E3":1,"E4":1,"S1":1,"S2":1,"G1":1,"G2":1},"lapel":{"E1":0,"E2":1,"E3":1,"E4":0,"S1":1,"S2":0,"G1":0,"G2":1}}},{"key":"d6fd07eebdda6eb54545b67a7800f2ff","family":2,"pocket":1,"lapel":0,"flap":1,"pattern":1,"band":{"pocket":[418,578],"lapel":[64,225]},"pred":{"pocket":{"E1":0,"E2":0,"E3":0,"E4":1,"S1":0,"S2":0,"G1":1,"G2":1},"lapel":{"E1":1,"E2":0,"E3":1,"E4":0,"S1":1,"S2":0,"G1":1,"G2":1}}},{"key":"d745c546ec4cd700a2c71dfc447022c5","family":7,"pocket":0,"lapel":0,"flap":1,"pattern":1,"band":{"pocket":[434,595],"lapel":[83,243]},"pred":{"pocket":{"E1":1,"E2":0,"E3":1,"E4":0,"S1":1,"S2":0,"G1":1,"G2":0},"lapel":{"E1":1,"E2":0,"E3":0,"E4":0,"S1":1,"S2":0,"G1":1,"G2":1}}},{"key":"d77e0b3555014dfc78167d490227f86a","family":8,"pocket":0,"lapel":0,"flap":0,"pattern":1,"band":{"pocket":[452,613],"lapel":[92,255]},"pred":{"pocket":{"E1":0,"E2":1,"E3":1,"E4":0,"S1":0,"S2":1,"G1":1,"G2":0},"lapel":{"E1":0,"E2":0,"E3":0,"E4":0,"S1":1,"S2":0,"G1":1,"G2":1}}},{"key":"ddd0bcd38c52dc0884a6851aabb9f0f7","family":8,"pocket":1,"lapel":1,"flap":0,"pattern":1,"band":{"pocket":[452,613],"lapel":[92,255]},"pred":{"pocket":{"E1":0,"E2":0,"E3":1,"E4":1,"S1":0,"S2":1,"G1":1,"G2":1},"lapel":{"E1":1,"E2":0,"E3":1,"E4":0,"S1":1,"S2":0,"G1":1,"G2":1}}},{"key":"df075506a41dae33fea0ef296ee586c3","family":2,"pocket":1,"lapel":0,"flap":1,"pattern":0,"band":{"pocket":[418,578],"lapel":[64,225]},"pred":{"pocket":{"E1":0,"E2":0,"E3":1,"E4":1,"S1":0,"S2":1,"G1":0,"G2":1},"lapel":{"E1":0,"E2":0,"E3":0,"E4":0,"S1":0,"S2":0,"G1":1,"G2":0}}},{"key":"e79d2237b091107d367f2038c72bd6f7","family":5,"pocket":1,"lapel":1,"flap":0,"pattern":0,"band":{"pocket":[459,623],"lapel":[89,265]},"pred":{"pocket":{"E1":1,"E2":1,"E3":1,"E4":1,"S1":1,"S2":1,"G1":0,"G2":1},"lapel":{"E1":0,"E2":1,"E3":1,"E4":1,"S1":0,"S2":1,"G1":0,"G2":1}}},{"key":"f5897265d600348d8d72060373688d1d","family":4,"pocket":1,"lapel":0,"flap":1,"pattern":1,"band":{"pocket":[440,587],"lapel":[80,253]},"pred":{"pocket":{"E1":1,"E2":0,"E3":0,"E4":1,"S1":1,"S2":0,"G1":1,"G2":1},"lapel":{"E1":1,"E2":0,"E3":1,"E4":0,"S1":1,"S2":0,"G1":0,"G2":1}}}],"initial":{"family":2,"lapel":0}};
+const $=id=>document.getElementById(id);
+const names={pocket:['嵌线袋','外缝贴袋'],lapel:['平驳领','戗驳领']};
+const attrName={pocket:'腰袋',lapel:'驳领'}, fabric=['素面','细条纹'];
+const titles={
+  E1:'E1 · 整图原分差',E2:'E2 · 局部原分差',
+  E3:'E3 · 整图线性分类',E4:'E4 · 局部线性分类',
+  S1:'S1 · 整图选方向',S2:'S2 · 局部选方向',
+  G1:'G1 · 整图灰度线条',G2:'G2 · 局部灰度线条',
+  fixed:'固定分工'
+};
+const pad=n=>String(n).padStart(2,'0');
+const node=(tag,txt='',cls='')=>{
+  const el=document.createElement(tag);el.textContent=txt;el.className=cls;return el;
+};
+const options=(id,entries)=>$(id).replaceChildren(...entries.map(([v,t])=>new Option(t,v)));
+options('family',Array.from({length:8},(_,i)=>[i+1,pad(i+1)]));
+for(const id of ['first','second']) options(id,Object.entries(titles));
+let attr,view;
+const other=()=>attr==='pocket'?'lapel':'pocket';
+const resolve=m=>m==='fixed'?(attr==='pocket'?'E1':'E2'):m;
+const methods=()=>['first','second'].map(id=>resolve($(id).value));
+const correct=(r,m)=>r.pred[attr][m]===r[attr];
+const total=(list,m)=>list.filter(r=>correct(r,m)).length;
+function selectAttr(a,index=0){
+  attr=a;
+  $('otherLabel').textContent='固定'+attrName[other()];
+  options('other',names[other()].map((n,i)=>[i,n]));
+  $('other').value=String(index);
+}
+function image(r,enlarged=false){
+  const img=node('img');
+  const description=fabric[r.pattern]+' · '+names.lapel[r.lapel]+' · '+names.pocket[r.pocket];
+  img.alt=description;
+  const frame=node(enlarged?'div':'button','','frame');
+  const [t,b]=r.band[attr];
+  frame.style.setProperty('--aspect','640 / '+(b-t));
+  frame.style.setProperty('--offset',(-100*t/(b-t))+'%');
+  img.addEventListener('error',()=>{
+    frame.replaceChildren(node('span','未找到原图，请保留数据目录。'));
+    frame.classList.add('missing');
+  });
+  img.src='../data/images/'+r.key+'.png';
+  frame.append(img);
+  if(enlarged && view==='full')return img;
+  if(!enlarged){
+    frame.type='button';frame.setAttribute('aria-label','放大查看 '+description);
+    frame.onclick=()=>{
+      $('zoomtitle').textContent=description;
+      $('zoomcontent').replaceChildren(image(r,true),...answers(r));
+      $('zoom').showModal();
+    };
+  }
+  return frame;
+}
+function answers(r){
+  const cap=node('div','','caption');
+  cap.append(node('span','设计真值'),node('b',names[attr][r[attr]]));
+  return [cap,...methods().map(m=>{
+    const ok=correct(r,m);
+    const row=node('div','','verdict '+(ok?'good':'bad'));
+    row.append(node('b',m+' 预测'),node('span',names[attr][r.pred[attr][m]]),node('em',ok?'答对':'答错'));
+    return row;
+  })];
+}
+function render(){
+  for(const [id,v] of [['target',attr],['view',view]]){
+    for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.dataset.value===v));
+  }
+  const family=Number($('family').value),fixed=Number($('other').value);
+  const batch=rows.filter(r=>r.family===family && r[other()]===fixed)
+                  .sort((a,b)=>a[attr]-b[attr] || a.pattern-b.pattern);
+  $('group').textContent=pad(family)+' 号 · '+names[other()][fixed]+' · '+(batch[0].flap?'有袋盖':'无袋盖');
+  const [x,y]=methods();
+  const grid=$('grid');
+  grid.classList.toggle('full',view==='full');
+  grid.replaceChildren(...fabric.map(t=>node('div',t,'coltitle')));
+  for(const r of batch){
+    const fig=node('figure');fig.append(image(r),...answers(r));grid.append(fig);
+  }
+  const start=family===initial.family && fixed===initial.lapel && attr==='pocket' && x==='E4' && y==='G2';
+  const note=$('note');
+  if(start){
+    note.replaceChildren(node('b','事后选例'),document.createTextNode('看右上角。嵌线袋换上细条纹后，两种方法都把它认成了外缝贴袋。'));
+  }else{
+    note.replaceChildren(node('b','本组固定条件'),document.createTextNode(
+      '固定'+pad(family)+' 号版型和'+names[other()][fixed]+'，只改变'+attrName[attr]+'结构与布面。'));
+  }
+  if(['first','second'].some(id=>$(id).value==='fixed'))note.append(node('p','固定分工在本页采用 '+resolve('fixed')+'。'));
+  $('counts').replaceChildren(...[x,y].map(m=>{
+    const tr=node('tr');
+    tr.append(node('td',m),node('td',total(batch,m)+' / 4'),node('td',total(rows,m)+' / 64'));
+    return tr;
+  }));
+  const common=rows.filter(r=>!correct(r,x)&&!correct(r,y)).length;
+  const changed=rows.filter(r=>r.pred[attr][x]!==r.pred[attr][y]).length;
+  const result=$('readout');
+  if(x===y){
+    result.replaceChildren(node('b','两栏都使用 '+x+'。'),node('p','可换一种方法，对照它们在哪些图上给出不同答案。'));
+  }else if(attr==='pocket' && [x,y].includes('E4') && [x,y].includes('G2')){
+    result.replaceChildren(node('b','两种方法错在同样的 4 张图上。'),node('p','这 4 张图来自两个家族，都是有袋盖的细条纹嵌线袋。不能据此断定是袋盖造成了误判。'));
+  }else{
+    result.replaceChildren(node('b','64 张图中，'+changed+' 张判断不同。'),node('p',
+      x+' 单独答对 '+(64-total(rows,y)-common)+' 张，'+y+' 单独答对 '+(64-total(rows,x)-common)+' 张。另有 '+common+' 张两者都答错。'));
+  }
+}
+function reset(){
+  selectAttr('pocket',initial.lapel);view='band';$('family').value=initial.family;
+  $('first').value='E4';$('second').value='G2';render();
+}
+function step(d){
+  const i=(2*(Number($('family').value)-1)+Number($('other').value)+d+16)%16;
+  $('family').value=Math.floor(i/2)+1;$('other').value=i%2;render();
+}
+for(const id of ['first','second','family','other'])$(id).onchange=render;
+for(const b of $('target').children)b.onclick=()=>{if(attr!==b.dataset.value)selectAttr(b.dataset.value);render()};
+for(const b of $('view').children)b.onclick=()=>{view=b.dataset.value;render()};
+$('reset').onclick=reset;$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('close').onclick=()=>$('zoom').close();
+$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()};
+reset();
+</script>
+</body>
+</html>

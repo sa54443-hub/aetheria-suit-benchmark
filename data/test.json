@@ -1,0 +1,450 @@
+{
+  "0322e209594cf0905f4e36167c2e2991": {
+    "family": "537926c6261d60ee",
+    "flap": 1,
+    "lapel": 1,
+    "pattern": 0,
+    "pocket": 0
+  },
+  "041ea77a3e4f5e7ca2e72c9abadcce4d": {
+    "family": "7b10e2501400b4f9",
+    "flap": 1,
+    "lapel": 0,
+    "pattern": 0,
+    "pocket": 1
+  },
+  "07f722d344c66cb66c921265a32db5bd": {
+    "family": "35ee58a56e357cba",
+    "flap": 0,
+    "lapel": 1,
+    "pattern": 0,
+    "pocket": 1
+  },
+  "082de7663aaf8e8b323fb1ac16afd7fd": {
+    "family": "537926c6261d60ee",
+    "flap": 1,
+    "lapel": 0,
+    "pattern": 1,
+    "pocket": 0
+  },
+  "0949130b14048366446f78f35935c838": {
+    "family": "369f6d1687f85637",
+    "flap": 1,
+    "lapel": 0,
+    "pattern": 1,
+    "pocket": 0
+  },
+  "0b3d0eb0d684c993834174cc9d5c61c5": {
+    "family": "369f6d1687f85637",
+    "flap": 1,
+    "lapel": 1,
+    "pattern": 0,
+    "pocket": 1
+  },
+  "132c2a6f63dab973d74339c988d08f1f": {
+    "family": "92fce8b3275bcdce",
+    "flap": 0,
+    "lapel": 0,
+    "pattern": 1,
+    "pocket": 1
+  },
+  "1831a20d1b89b7c65bb2918ead3f29a7": {
+    "family": "369f6d1687f85637",
+    "flap": 1,
+    "lapel": 1,
+    "pattern": 1,
+    "pocket": 0
+  },
+  "18dfea06a4976c7ad1ec5b18b67a76e3": {
+    "family": "369f6d1687f85637",
+    "flap": 1,
+    "lapel": 1,
+    "pattern": 0,
+    "pocket": 0
+  },
+  "270786ecc5cb60c837c868c286c60c3b": {
+    "family": "221ee0f51e7b282a",
+    "flap": 1,
+    "lapel": 1,
+    "pattern": 0,
+    "pocket": 1
+  },
+  "27228eeaba91f8880a5014f5b88a9c2a": {
+    "family": "4aad7f9c2a37f0c2",
+    "flap": 0,
+    "lapel": 0,
+    "pattern": 0,
+    "pocket": 1
+  },
+  "2b9a1a4cd93719ce2b1c704aadaf34a4": {
+    "family": "7b10e2501400b4f9",
+    "flap": 1,
+    "lapel": 1,
+    "pattern": 1,
+    "pocket": 0
+  },
+  "315bfd6bcbe45547845f1e61bf8b3243": {
+    "family": "35ee58a56e357cba",
+    "flap": 0,
+    "lapel": 1,
+    "pattern": 1,
+    "pocket": 0
+  },
+  "3a1b3e5fd4dc06d1dfe2ea1de9d1553a": {
+    "family": "7b10e2501400b4f9",
+    "flap": 1,
+    "lapel": 1,
+    "pattern": 1,
+    "pocket": 1
+  },
+  "3aaef4090dc062e8287eb48f11fbe20e": {
+    "family": "20f264db3ecca966",
+    "flap": 0,
+    "lapel": 1,
+    "pattern": 1,
+    "pocket": 0
+  },
+  "3d682b0b717e1add7590e703d6f54980": {
+    "family": "20f264db3ecca966",
+    "flap": 0,
+    "lapel": 1,
+    "pattern": 0,
+    "pocket": 0
+  },
+  "4792f4e31f4767bf4160b313b432f58e": {
+    "family": "4aad7f9c2a37f0c2",
+    "flap": 0,
+    "lapel": 0,
+    "pattern": 1,
+    "pocket": 1
+  },
+  "47e4e8942d4a4aace5b5efa03b093597": {
+    "family": "7b10e2501400b4f9",
+    "flap": 1,
+    "lapel": 0,
+    "pattern": 1,
+    "pocket": 1
+  },
+  "4aad413d9d3b6439111b37b4bd82650c": {
+    "family": "369f6d1687f85637",
+    "flap": 1,
+    "lapel": 0,
+    "pattern": 0,
+    "pocket": 1
+  },
+  "4bfab7f4d69a316dde247520917bb953": {
+    "family": "92fce8b3275bcdce",
+    "flap": 0,
+    "lapel": 0,
+    "pattern": 0,
+    "pocket": 0
+  },
+  "563a0a5db079a6fb400d2773131e2951": {
+    "family": "7b10e2501400b4f9",
+    "flap": 1,
+    "lapel": 1,
+    "pattern": 0,
+    "pocket": 1
+  },
+  "5ff983cadd14afb34d53e83374563c5c": {
+    "family": "20f264db3ecca966",
+    "flap": 0,
+    "lapel": 0,
+    "pattern": 1,
+    "pocket": 0
+  },
+  "670a3cbb2cdccd891e4ba5886a9a7b41": {
+    "family": "92fce8b3275bcdce",
+    "flap": 0,
+    "lapel": 1,
+    "pattern": 1,
+    "pocket": 0
+  },
+  "6721e2d21981ea9a3d201c3e3c1ad516": {
+    "family": "537926c6261d60ee",
+    "flap": 1,
+    "lapel": 1,
+    "pattern": 0,
+    "pocket": 1
+  },
+  "681bb5f9961f400e16355f890c36b8dc": {
+    "family": "35ee58a56e357cba",
+    "flap": 0,
+    "lapel": 0,
+    "pattern": 1,
+    "pocket": 0
+  },
+  "6d2b389d686e31f1d96cd30c2d1ff6b7": {
+    "family": "4aad7f9c2a37f0c2",
+    "flap": 0,
+    "lapel": 1,
+    "pattern": 1,
+    "pocket": 1
+  },
+  "6e8837b0a6ceeb4170ef32623273fea4": {
+    "family": "369f6d1687f85637",
+    "flap": 1,
+    "lapel": 0,
+    "pattern": 0,
+    "pocket": 0
+  },
+  "73e2c700df49220763d7ad85fb85fb79": {
+    "family": "92fce8b3275bcdce",
+    "flap": 0,
+    "lapel": 0,
+    "pattern": 0,
+    "pocket": 1
+  },
+  "75814dbf0a8b20bd8f3c0f3c0dbd8821": {
+    "family": "20f264db3ecca966",
+    "flap": 0,
+    "lapel": 0,
+    "pattern": 0,
+    "pocket": 0
+  },
+  "75dda6738fbdd8fd5eef3ecd27811f4c": {
+    "family": "20f264db3ecca966",
+    "flap": 0,
+    "lapel": 1,
+    "pattern": 0,
+    "pocket": 1
+  },
+  "7747c0e63b9b94b0902c35492d12f3d4": {
+    "family": "537926c6261d60ee",
+    "flap": 1,
+    "lapel": 0,
+    "pattern": 0,
+    "pocket": 1
+  },
+  "785d6109b828b504df198d58963680d3": {
+    "family": "537926c6261d60ee",
+    "flap": 1,
+    "lapel": 0,
+    "pattern": 0,
+    "pocket": 0
+  },
+  "7af5208f77da334d736f5cbcebf565d7": {
+    "family": "221ee0f51e7b282a",
+    "flap": 1,
+    "lapel": 1,
+    "pattern": 1,
+    "pocket": 1
+  },
+  "8a99e8b7efb154e92f3deea485f8eb9c": {
+    "family": "4aad7f9c2a37f0c2",
+    "flap": 0,
+    "lapel": 0,
+    "pattern": 0,
+    "pocket": 0
+  },
+  "8add5b0ccaf6250dacf899056df31317": {
+    "family": "4aad7f9c2a37f0c2",
+    "flap": 0,
+    "lapel": 1,
+    "pattern": 1,
+    "pocket": 0
+  },
+  "8eba729ae07a99d46b26b90b28d3ca70": {
+    "family": "20f264db3ecca966",
+    "flap": 0,
+    "lapel": 1,
+    "pattern": 1,
+    "pocket": 1
+  },
+  "8ff3762835e6b373790f41602ca93484": {
+    "family": "4aad7f9c2a37f0c2",
+    "flap": 0,
+    "lapel": 0,
+    "pattern": 1,
+    "pocket": 0
+  },
+  "903af5c54ba841cb518a5f7811bfb0af": {
+    "family": "20f264db3ecca966",
+    "flap": 0,
+    "lapel": 0,
+    "pattern": 1,
+    "pocket": 1
+  },
+  "90473e04000634b62230106730d9840e": {
+    "family": "35ee58a56e357cba",
+    "flap": 0,
+    "lapel": 1,
+    "pattern": 0,
+    "pocket": 0
+  },
+  "92bd27c319ed0e8a7d4bed1823a83584": {
+    "family": "20f264db3ecca966",
+    "flap": 0,
+    "lapel": 0,
+    "pattern": 0,
+    "pocket": 1
+  },
+  "9e50be0a26506ad3268554406cd70d75": {
+    "family": "35ee58a56e357cba",
+    "flap": 0,
+    "lapel": 0,
+    "pattern": 1,
+    "pocket": 1
+  },
+  "9f1c20c0819694239633509996bb5225": {
+    "family": "92fce8b3275bcdce",
+    "flap": 0,
+    "lapel": 1,
+    "pattern": 0,
+    "pocket": 1
+  },
+  "9fe19acc12375c619a6a1bb823f46b1d": {
+    "family": "35ee58a56e357cba",
+    "flap": 0,
+    "lapel": 0,
+    "pattern": 0,
+    "pocket": 0
+  },
+  "a67a28c94eef901e7aa1230b917e6481": {
+    "family": "221ee0f51e7b282a",
+    "flap": 1,
+    "lapel": 0,
+    "pattern": 1,
+    "pocket": 0
+  },
+  "a71d577789c7ff65d6ff8e9712231614": {
+    "family": "221ee0f51e7b282a",
+    "flap": 1,
+    "lapel": 0,
+    "pattern": 0,
+    "pocket": 0
+  },
+  "a732992e04cd37ba847ddfa4eb5aa972": {
+    "family": "369f6d1687f85637",
+    "flap": 1,
+    "lapel": 1,
+    "pattern": 1,
+    "pocket": 1
+  },
+  "a8b5d94a6a87a502c65a0f7b83ab2de8": {
+    "family": "7b10e2501400b4f9",
+    "flap": 1,
+    "lapel": 1,
+    "pattern": 0,
+    "pocket": 0
+  },
+  "ab1dea119b5782c9abc7f6f268c29eca": {
+    "family": "4aad7f9c2a37f0c2",
+    "flap": 0,
+    "lapel": 1,
+    "pattern": 0,
+    "pocket": 0
+  },
+  "ad74bc2f6bcc5959abfeb5942caf7a09": {
+    "family": "221ee0f51e7b282a",
+    "flap": 1,
+    "lapel": 1,
+    "pattern": 1,
+    "pocket": 0
+  },
+  "b2f53b74c2f3cf661fa4fd8185f6f377": {
+    "family": "35ee58a56e357cba",
+    "flap": 0,
+    "lapel": 0,
+    "pattern": 0,
+    "pocket": 1
+  },
+  "b3cda302189f2b6c93b8569873c90af8": {
+    "family": "537926c6261d60ee",
+    "flap": 1,
+    "lapel": 1,
+    "pattern": 1,
+    "pocket": 0
+  },
+  "b4451ca14f24a69b7268f793c86f505d": {
+    "family": "35ee58a56e357cba",
+    "flap": 0,
+    "lapel": 1,
+    "pattern": 1,
+    "pocket": 1
+  },
+  "b5ac42ab4cd10cb3d13c08551f0884bb": {
+    "family": "92fce8b3275bcdce",
+    "flap": 0,
+    "lapel": 1,
+    "pattern": 0,
+    "pocket": 0
+  },
+  "c0a4af496ab51d085922c1a53de88b30": {
+    "family": "7b10e2501400b4f9",
+    "flap": 1,
+    "lapel": 0,
+    "pattern": 0,
+    "pocket": 0
+  },
+  "c400b6e8df69944df77a9450e043d832": {
+    "family": "537926c6261d60ee",
+    "flap": 1,
+    "lapel": 0,
+    "pattern": 1,
+    "pocket": 1
+  },
+  "c4b25eb01e73828248b3fcc4aa843ace": {
+    "family": "221ee0f51e7b282a",
+    "flap": 1,
+    "lapel": 1,
+    "pattern": 0,
+    "pocket": 0
+  },
+  "cfbeabe22fb83dd857b190e62c893fae": {
+    "family": "537926c6261d60ee",
+    "flap": 1,
+    "lapel": 1,
+    "pattern": 1,
+    "pocket": 1
+  },
+  "d6fd07eebdda6eb54545b67a7800f2ff": {
+    "family": "221ee0f51e7b282a",
+    "flap": 1,
+    "lapel": 0,
+    "pattern": 1,
+    "pocket": 1
+  },
+  "d745c546ec4cd700a2c71dfc447022c5": {
+    "family": "7b10e2501400b4f9",
+    "flap": 1,
+    "lapel": 0,
+    "pattern": 1,
+    "pocket": 0
+  },
+  "d77e0b3555014dfc78167d490227f86a": {
+    "family": "92fce8b3275bcdce",
+    "flap": 0,
+    "lapel": 0,
+    "pattern": 1,
+    "pocket": 0
+  },
+  "ddd0bcd38c52dc0884a6851aabb9f0f7": {
+    "family": "92fce8b3275bcdce",
+    "flap": 0,
+    "lapel": 1,
+    "pattern": 1,
+    "pocket": 1
+  },
+  "df075506a41dae33fea0ef296ee586c3": {
+    "family": "221ee0f51e7b282a",
+    "flap": 1,
+    "lapel": 0,
+    "pattern": 0,
+    "pocket": 1
+  },
+  "e79d2237b091107d367f2038c72bd6f7": {
+    "family": "4aad7f9c2a37f0c2",
+    "flap": 0,
+    "lapel": 1,
+    "pattern": 0,
+    "pocket": 1
+  },
+  "f5897265d600348d8d72060373688d1d": {
+    "family": "369f6d1687f85637",
+    "flap": 1,
+    "lapel": 0,
+    "pattern": 1,
+    "pocket": 1
+  }
+}

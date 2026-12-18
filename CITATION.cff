@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "For this local evaluation, cite the title and version below. No public release or DOI has been assigned."
+title: "Aetheria Suit Benchmark"
+type: software
+authors:
+  - name: "雲裳 Aetheria"
+version: "1.0.0-rc.1"
+abstract: "A controlled study of view selection, frozen visual features and edge baselines for lapel and pocket recognition on 96 synthetic suit images."
+keywords:
+  - garment attributes
+  - linear probing
+  - grouped evaluation
+  - reproducibility
